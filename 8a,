@@ -17,6 +17,6 @@ for element in clients:
 
 8b
 
-nmap 192.168.0.100-120
-nmap 192.168.0.1/24
+nmap --script vuln 192.168.0.1
+nmap --script vuln 192.168.0.1 -oN t.txt
 
