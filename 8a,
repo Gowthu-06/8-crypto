@@ -1,20 +1,16 @@
 8a
 
-import scapy.all as scapy
+from scapy.all import *
 
-request = scapy.ARP()
-request.pdst = "192.168.1.1/24"
+target = "www.example.com"
 
-broadcast = scapy.Ether()
-broadcast.dst = "ff:ff:ff:ff:ff:ff"
+for port in [80, 443]:
+    packet = IP(dst=target) / TCP(dport=port, flags="S")
+    response = sr1(packet, timeout=1, verbose=0)
 
-request_broadcast = broadcast / request
-
-clients = scapy.srp(request_broadcast, timeout=1)[0]
-
-for element in clients:
-    print(element[1].psrc + "    " + element[1].hwsrc)
-
+    if response and response.haslayer(TCP):
+        if response[TCP].flags == 18:
+            print("Port", port, "is open")
 8b
 
 nmap --script vuln 192.168.0.1
